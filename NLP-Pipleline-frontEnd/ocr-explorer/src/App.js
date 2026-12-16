@@ -8,6 +8,7 @@ import DatabaseTab from './components/DatabaseTab';
 import TaxonomyTab from './components/TaxonomyTab';
 import AdminPanel from './components/AdminPanel';
 import AtlasTab from './components/AtlasTab';
+import ExtractionTab from './components/ExtractionTab';
 
 const LLM_APP_URL = process.env.REACT_APP_LLM_APP_URL || '';
 
@@ -46,13 +47,13 @@ function AppShell() {
   const isAdmin = auth.role === 'admin';
   // Redirect to first accessible tab if current tab is not accessible
   const firstAccessible = isAdmin ? 'extract'
-    : (auth.permissions || []).find((p) => ['extract','history','database','taxonomy','llm','atlas'].includes(p)) || 'extract';
+    : (auth.permissions || []).find((p) => ['extract','history','database','extraction','taxonomy','llm','atlas'].includes(p)) || 'extract';
 
   const safeTab = (isAdmin || can(tab) || tab === 'admin') ? tab : firstAccessible;
   if (safeTab !== tab) setTab(safeTab);
 
   return (
-    <main className={`app-shell ${tab === 'llm' ? 'app-shell-fullframe' : ''} ${tab === 'database' ? 'app-shell-database' : ''} ${tab === 'atlas' ? 'app-shell-atlas' : ''}`}>
+    <main className={`app-shell ${tab === 'llm' ? 'app-shell-fullframe' : ''} ${tab === 'database' ? 'app-shell-database' : ''} ${tab === 'atlas' || tab === 'extraction' ? 'app-shell-atlas' : ''}`}>
       {tab !== 'llm' && (
         <header className="topbar">
           <div className="brand-mark">B</div>
@@ -64,6 +65,7 @@ function AppShell() {
             {can('extract')  && <button className={tab === 'extract'  ? 'tab active' : 'tab'} onClick={() => setTab('extract')}>Upload & Digitize</button>}
             {can('history')  && <button className={tab === 'history'  ? 'tab active' : 'tab'} onClick={() => setTab('history')}>Document Library</button>}
             {can('llm')      && <button className={tab === 'llm'      ? 'tab active' : 'tab'} onClick={() => setTab('llm')}>Research Assistant ↗</button>}
+            {can('extraction') && <button className={tab === 'extraction' ? 'tab active' : 'tab'} onClick={() => setTab('extraction')}>Data Extraction</button>}
             {can('database') && <button className={tab === 'database' ? 'tab active' : 'tab'} onClick={() => setTab('database')}>Knowledge Vault</button>}
             {can('atlas')    && <button className={tab === 'atlas'    ? 'tab active' : 'tab'} onClick={() => setTab('atlas')}>Knowledge Atlas</button>}
             {can('taxonomy') && <button className={tab === 'taxonomy' ? 'tab active' : 'tab'} onClick={() => setTab('taxonomy')}>Entity Schema</button>}
@@ -84,6 +86,7 @@ function AppShell() {
       {tab === 'database' && can('database') && <DatabaseTab initialDocumentId={databaseDocumentId} />}
       {tab === 'taxonomy' && can('taxonomy') && <TaxonomyTab />}
       {tab === 'atlas'    && can('atlas')    && <AtlasTab auth={auth} />}
+      {tab === 'extraction' && can('extraction') && <ExtractionTab auth={auth} />}
       {tab === 'admin'    && isAdmin         && <AdminPanel />}
     </main>
   );

@@ -2,8 +2,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '../AuthContext';
 
 const API_URL  = process.env.REACT_APP_API_URL || '';
-const ALL_TABS = ['extract', 'history', 'database', 'taxonomy', 'llm', 'atlas'];
-const TAB_LABELS = { extract: 'Input Extract', history: 'OCR History', database: 'AI-Extraction & Database', taxonomy: 'Entity Taxonomy', llm: 'Chat with AI', atlas: 'Atlas' };
+const ALL_TABS = ['extract', 'history', 'database', 'extraction', 'taxonomy', 'llm', 'atlas'];
+const TAB_LABELS = { extract: 'Input Extract', history: 'OCR History', database: 'AI-Extraction & Database', taxonomy: 'Entity Taxonomy', llm: 'Chat with AI', atlas: 'Atlas', extraction: 'Data Extraction' };
 
 export default function AdminPanel() {
   const { auth } = useAuth();
