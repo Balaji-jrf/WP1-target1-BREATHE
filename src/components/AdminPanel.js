@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '../AuthContext';
 
-const API_URL  = process.env.REACT_APP_API_URL || '';
-const ALL_TABS = ['extract', 'history', 'database', 'extraction', 'taxonomy', 'llm', 'atlas'];
-const TAB_LABELS = { extract: 'Input Extract', history: 'OCR History', database: 'AI-Extraction & Database', taxonomy: 'Entity Taxonomy', llm: 'Chat with AI', atlas: 'Atlas', extraction: 'Data Extraction' };
+const API_URL  = process.env.REACT_APP_API_URL || 'https://o0dqnexpsg.execute-api.ap-southeast-2.amazonaws.com/prod';
+const ALL_TABS = ['extract', 'history', 'database', 'atlas', 'llm', 'taxonomy'];
+const TAB_LABELS = { extract: 'Upload & Digitize', history: 'Document Library', database: 'Knowledge Vault', atlas: 'Knowledge Atlas', llm: 'Research Assistant', taxonomy: 'Entity Schema' };
 
 export default function AdminPanel() {
   const { auth } = useAuth();
@@ -66,7 +66,7 @@ export default function AdminPanel() {
     <section className="database-page">
       <div className="database-heading">
         <div>
-          <p className="section-kicker">Admin · User Management</p>
+          <p className="section-kicker">Configure · access</p>
           <h2>User Access Control</h2>
           <p>Grant or revoke tab access for each user.</p>
         </div>

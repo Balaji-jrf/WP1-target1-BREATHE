@@ -392,6 +392,7 @@ export default function HistoryTab({ onCountChange, onDatabase }) {
     <section className="history-panel">
       <div className="history-header">
         <div>
+          <p className="section-kicker">Digitise</p>
           <h2 className="history-title">Document Library</h2>
           <p className="intro-copy">
             Your centralized repository for historical archives. Browse processed documents, inspect extracted text, layouts, images and compare original files with AI outputs.

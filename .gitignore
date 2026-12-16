@@ -1,31 +1,24 @@
-# Python
-__pycache__/
-*.py[cod]
-venv/
-.env
-.venv/
-jrf-task-llm/
-jrf-task-atlas/
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# React build output (Amplify builds this itself)
-NLP-Pipleline-frontEnd/ocr-explorer/build/
-NLP-Pipleline-frontEnd/ocr-explorer/node_modules/
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
 
-# Standalone Atlas microfrontend
-jrf-task-atlas/frontend/node_modules/
-jrf-task-atlas/frontend/dist/
-jrf-task-atlas/frontend/.env.local
+# testing
+/coverage
 
-# AWS CLI installer
-awscliv2.zip
-aws/
+# production
+/build
 
-# Docker
-aws-deployment/__pycache__/
-aws-deployment/.pytest_cache/
-
-# OS
+# misc
 .DS_Store
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
 
-# Ignore zip files
-textract-backend/*.zip
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

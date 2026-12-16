@@ -30,7 +30,7 @@ export default function TaxonomyTab() {
   };
 
   return <section className="database-page">
-    <header className="database-heading"><div><p className="section-kicker">DynamoDB · global extraction schema</p><h2>Active entity taxonomy</h2><p>These definitions guide Nova Lite extraction for every document.</p></div><button className="clear-btn" onClick={() => load()} disabled={busy}>↻ Refresh</button></header>
+    <header className="database-heading"><div><p className="section-kicker">Configure · extraction themes</p><h2>Active entity taxonomy</h2><p>These definitions guide Nova Lite extraction for every document.</p></div><button className="clear-btn" onClick={() => load()} disabled={busy}>↻ Refresh</button></header>
     {error && <div className="message error-message" role="alert">{error}</div>}
     {notice && <div className="database-notice" role="status">{notice}</div>}
     <section className="taxonomy-manager">

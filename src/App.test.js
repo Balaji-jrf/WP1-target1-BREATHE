@@ -17,6 +17,7 @@ beforeEach(() => {
     username: 'demo-user',
     role: 'admin',
     permissions: ['extract', 'history', 'database', 'taxonomy', 'llm', 'atlas'],
+    token: 't',
   }));
 });
 
@@ -24,9 +25,10 @@ afterEach(() => {
   localStorage.clear();
 });
 
-test('renders the OCR upload workspace', () => {
+test('renders the shell with the upload workspace and Knowledge Vault', () => {
   render(<App />);
-  expect(screen.getByRole('heading', { name: /archive lens/i })).toBeInTheDocument();
-  expect(screen.getByText(/drop a document here/i)).toBeInTheDocument();
-  expect(screen.getByRole('button', { name: /extract text/i })).toBeDisabled();
+  expect(screen.getByText('ArchiveLens')).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /upload & digitize/i })).toBeInTheDocument();
+  expect(screen.getByText(/drop documents here/i)).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /knowledge vault/i })).toBeInTheDocument();
 });
